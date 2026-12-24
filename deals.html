@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartly marketplace · Deals of the day</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="deals">
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="index.html" aria-label="Kartly home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d4dff"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M24 2.5 43 13.5v21L24 45.5 5 34.5v-21Z" fill="url(#lg)"/><path d="M16 19.5h16l1.6 15a3 3 0 0 1-3 3.3H17.4a3 3 0 0 1-3-3.3Z" fill="#fff"/><path d="M19.5 19.5v-2.2a4.5 4.5 0 0 1 9 0v2.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M21 25v9M21.2 30l6-5M22.6 29.2l5 4.8" fill="none" stroke="#5b3df5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="wm">kart<i>ly</i></span>
+      </a>
+      <form class="search" id="searchForm" role="search">
+        <select id="catSel" aria-label="Category"></select>
+        <input id="q" type="search" placeholder="Search headphones, sneakers, cookware…" aria-label="Search products" autocomplete="off">
+        <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </form>
+      <div class="actions">
+        <button class="iconbtn" id="themeBtn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.5A8.5 8.5 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5Z"/></svg></button>
+        <a class="iconbtn" href="shop.html?wish=1" aria-label="Show saved items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9Z"/></svg><span class="lbl">Saved</span><span class="count" id="wishCount" hidden>0</span></a>
+        <button class="iconbtn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h3l2.4 11.2a2 2 0 0 0 2 1.6h6.8a2 2 0 0 0 2-1.5L21 8H7"/><circle cx="10" cy="20.5" r="1.4"/><circle cx="17" cy="20.5" r="1.4"/></svg><span class="lbl">Cart</span><span class="count" id="cartCount" hidden>0</span></button>
+      </div>
+    </div>
+    <div class="subnav">
+      <nav class="pages" aria-label="Primary pages">
+        <a class="plink" href="index.html">Home</a>
+        <a class="plink" href="shop.html">Shop</a>
+        <a class="plink" href="deals.html" aria-current="page">Deals</a>
+        <a class="plink" href="product.html?id=1">Featured</a>
+        <a class="plink" href="cart.html">Cart</a>
+      </nav>
+      <div class="rail" id="rail" role="group" aria-label="Categories"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="pagehead orange">
+    <div>
+      <div class="eyebrow">Limited time · 28%+ off</div>
+      <h1>Deals of the day</h1>
+      <p>Biggest markdowns across audio, fitness, home, and kitchen. Prices reset at midnight.</p>
+    </div>
+    <div class="timer" style="color:var(--fg)" aria-label="Time left today"><b id="th">00</b>:<b id="tm">00</b>:<b id="ts">00</b></div>
+  </div>
+
+  <section>
+    <div class="sh">
+      <div><h2>All active markdowns</h2><div class="sub">Sorted by highest discount percentage</div></div>
+      <a class="viewall" href="shop.html">See full catalog →</a>
+    </div>
+    <div class="grid" id="dealRow"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><h3>Storefront pages</h3><a href="index.html">Home</a><a href="shop.html">All products</a><a href="deals.html">Deals of the day</a></div>
+      <div><h3>Customer experience</h3><a href="product.html?id=1">Featured product</a><a href="shop.html?wish=1">Saved favourites</a><a href="cart.html">Shopping cart</a></div>
+      <div><h3>Categories</h3><a href="shop.html?cat=Electronics">Electronics</a><a href="shop.html?cat=Sports">Sports</a><a href="shop.html?cat=Home">Home & Kitchen</a></div>
+      <div><h3>Back to start</h3><a href="#top">Return to top</a></div>
+    </div>
+    <div class="fine">Kartly is a multi-page demo storefront. No payment is taken and no order is placed.</div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mname" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="dh"><h2>Your cart</h2><button class="close" id="dclose" style="position:static" aria-label="Close cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="items" id="items"></div>
+  <div class="sum" id="sum"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
